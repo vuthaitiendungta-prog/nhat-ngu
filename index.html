@@ -1,0 +1,167 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Nhật ngữ mỗi ngày</title>
+<meta name="claude:search" content="Ứng dụng học tiếng Nhật trên điện thoại, lộ trình từ bảng chữ cái kana qua N5, N4, N3, N2 đến N1, mỗi ngày khoảng 30 phút. Có lý thuyết ngữ pháp, từ vựng, chữ Hán, bài tập trắc nghiệm, nghe, đọc, viết tập chữ và luyện nói shadowing, thẻ ôn lặp lại ngắt quãng. Giao diện giấy washi trắng, chữ mực đen, điểm nhấn đỏ son.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Nhật ngữ">
+<meta name="theme-color" content="#d7372b">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#faf6ef,#15161c);--card:light-dark(#ffffff,#1f2028);--ink:light-dark(#1c1c22,#ece7df);--mute:light-dark(#6b6872,#a29fa8);
+--line:light-dark(#e6ded2,#33343e);--red:#d7372b;--redsoft:light-dark(#fbe7e3,#3a1f1d);--ind:light-dark(#26408b,#8ea6ec);--indsoft:light-dark(#e7ecf8,#232a42);
+--ok:light-dark(#1f7a4d,#6fd3a0);--oksoft:light-dark(#e3f3ea,#1c3328);--bad:light-dark(#b3261e,#ff8a80);
+--jp:"Hiragino Sans","Hiragino Kaku Gothic ProN","Yu Gothic","Noto Sans JP",sans-serif;--head:"Be Vietnam Pro",var(--jp)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,var(--jp),sans-serif;overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;background:none;padding:0}
+:focus-visible{outline:3px solid var(--ind);outline-offset:2px;border-radius:8px}
+h1,h2,h3{font-family:var(--head);line-height:1.15;margin:0}
+.jp{font-family:var(--jp)}
+#top{position:sticky;top:0;z-index:5;background:var(--bg);padding:calc(10px + env(safe-area-inset-top)) 16px 10px;display:flex;align-items:center;gap:10px;border-bottom:1px solid var(--line)}
+#top h1{font-size:19px;flex:1}
+#top .back{width:44px;height:44px;margin:-8px 0 -8px -10px;display:grid;place-items:center;border-radius:50%}
+#top .back svg{width:24px;height:24px}
+#top .pill{font-size:13px;color:var(--mute)}
+main{max-width:760px;margin:0 auto;padding:16px}
+nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:6;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));padding-bottom:env(safe-area-inset-bottom)}
+nav#tabs button{min-height:60px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:12px;color:var(--mute)}
+nav#tabs svg{width:24px;height:24px}
+nav#tabs button[aria-current=page]{color:var(--red);font-weight:600}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.grow{flex:1}
+.btn{min-height:46px;padding:0 18px;border-radius:14px;background:var(--red);color:#fff;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.alt{background:var(--indsoft);color:var(--ind)}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+.btn.small{min-height:38px;padding:0 12px;font-size:14px;border-radius:11px}
+.btn.wide{width:100%}
+.btn:disabled{opacity:.45}
+.ic{width:44px;height:44px;border-radius:50%;display:inline-grid;place-items:center;background:var(--indsoft);color:var(--ind);flex:none}
+.ic svg{width:22px;height:22px}
+.ic.red{background:var(--redsoft);color:var(--red)}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.tag{display:inline-block;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--indsoft);color:var(--ind);font-weight:600}
+.tag.red{background:var(--redsoft);color:var(--red)}
+.tag.ok{background:var(--oksoft);color:var(--ok)}
+/* hero */
+.hero{position:relative;background:var(--red);color:#fff;border-radius:24px;padding:22px 20px 20px;overflow:hidden;margin-bottom:16px;min-height:300px;display:flex;flex-direction:column;justify-content:flex-end}
+.hero .sun{position:absolute;right:-30px;top:-30px;width:230px;height:230px;border-radius:50%;background:#fff;display:grid;place-items:center;color:var(--red);font:900 116px/1 var(--jp)}
+.hero .wave{position:absolute;left:0;right:0;bottom:0;height:120px;opacity:.16}
+.hero h2{font-size:34px;position:relative;max-width:62%}
+.hero p{position:relative;margin:6px 0 0;opacity:.95}
+.hero .stats{position:relative;display:flex;gap:18px;margin-top:16px;flex-wrap:wrap}
+.hero .stats b{display:block;font:700 28px/1 var(--head)}
+.hero .stats span{font-size:13px;opacity:.9}
+.bar{height:10px;border-radius:99px;background:var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--red);border-radius:99px}
+.hero .bar{background:rgba(255,255,255,.3);margin-top:14px}.hero .bar i{background:#fff}
+.steps{list-style:none;margin:0;padding:0}
+.steps li{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}
+.steps li:first-child{border-top:0}
+.dot{width:34px;height:34px;border-radius:50%;border:2px solid var(--line);display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;color:var(--mute)}
+.dot.done{background:var(--ok);border-color:var(--ok);color:#fff}
+.dot.now{border-color:var(--red);color:var(--red)}
+.steps b{display:block}
+/* levels */
+.lv{display:flex;gap:14px;align-items:center}
+.lv .badge{width:64px;height:64px;border-radius:18px;background:var(--ink);color:var(--bg);display:grid;place-items:center;font:900 22px/1 var(--head);flex:none}
+.lv.cur .badge{background:var(--red);color:#fff}
+.lessons{list-style:none;margin:0;padding:0}
+.lessons li button{width:100%;text-align:left;display:flex;gap:12px;align-items:center;padding:12px 4px;border-top:1px solid var(--line);min-height:56px}
+.num{width:36px;height:36px;border-radius:10px;background:var(--indsoft);color:var(--ind);display:grid;place-items:center;font-weight:700;flex:none;font-size:14px}
+.num.done{background:var(--ok);color:#fff}.num.cur{background:var(--red);color:#fff}
+/* lesson */
+.sectabs{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 12px;margin:0 -16px 6px;padding-inline:16px;scrollbar-width:none}
+.sectabs button{flex:none;min-height:40px;padding:0 14px;border-radius:99px;background:var(--card);border:1.5px solid var(--line);font-size:14px;font-weight:600;display:flex;gap:6px;align-items:center}
+.sectabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sectabs .ck{width:16px;height:16px;border-radius:50%;background:var(--ok);display:inline-grid;place-items:center}
+.sectabs .ck svg{width:11px;height:11px;color:#fff}
+.gp{font:700 22px/1.3 var(--jp);color:var(--red);margin:0 0 4px}
+.ex{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px dashed var(--line)}
+.ex .t{font:18px/1.6 var(--jp)}
+.ex .t mark{background:var(--redsoft);color:var(--red);border-radius:5px;padding:0 3px;font-weight:700}
+.ex .k{font-size:13px;color:var(--mute);font-family:var(--jp)}
+.ex .v{font-size:15px;color:var(--mute)}
+.note{background:var(--indsoft);border-radius:12px;padding:10px 12px;font-size:15px;margin:8px 0}
+.vocab{width:100%;border-collapse:collapse}
+.vocab td{padding:10px 6px;border-top:1px solid var(--line);vertical-align:middle}
+.vocab .w{font:20px/1.3 var(--jp)}
+.vocab ruby rt{font-size:11px;color:var(--mute)}
+.kgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kc{border:1px solid var(--line);border-radius:14px;padding:12px;text-align:center;background:var(--card)}
+.kc .c{font:400 52px/1.1 var(--jp)}
+.kana{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+.kana button{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:8px 0;min-height:64px}
+.kana .c{display:block;font:30px/1.1 var(--jp)}
+.kana .r{font-size:13px;color:var(--mute)}
+.kana.y{grid-template-columns:repeat(3,minmax(0,1fr))}
+/* quiz */
+.q .prompt{font:24px/1.5 var(--jp);margin:6px 0 14px;word-break:keep-all;overflow-wrap:anywhere}
+.q .prompt.vn{font:600 19px/1.5 -apple-system,BlinkMacSystemFont,sans-serif}
+.opts{display:grid;gap:10px}
+.opts button{min-height:52px;border:1.5px solid var(--line);border-radius:14px;padding:10px 14px;text-align:left;background:var(--card);font-size:17px}
+.opts button.jp{font:19px/1.4 var(--jp)}
+.opts button.right{border-color:var(--ok);background:var(--oksoft)}
+.opts button.wrong{border-color:var(--bad);background:var(--redsoft)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;min-height:52px}
+.chips button{min-height:44px;padding:0 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);font:18px var(--jp)}
+.slot{border:2px dashed var(--line);border-radius:14px;padding:8px;margin-bottom:12px}
+input.txt,textarea.txt,select.txt{width:100%;min-height:48px;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card);font-size:18px}
+.fb{margin-top:12px;padding:12px;border-radius:12px;font-size:15px}
+.fb.ok{background:var(--oksoft);color:var(--ok)}.fb.no{background:var(--redsoft);color:var(--bad)}
+.prog{display:flex;justify-content:space-between;font-size:14px;color:var(--mute);margin-bottom:6px}
+.big{font:700 48px/1 var(--head);color:var(--red)}
+/* flashcard */
+.flash{min-height:260px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px}
+.flash .f{font:400 54px/1.15 var(--jp)}
+.flash .b{font-size:18px}
+.grade{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.grade button{min-height:56px;border-radius:14px;font-weight:600;font-size:15px;line-height:1.2}
+.g0{background:var(--redsoft);color:var(--bad)}.g1{background:var(--indsoft);color:var(--ind)}.g2{background:var(--oksoft);color:var(--ok)}.g3{background:var(--ink);color:var(--bg)}
+/* writing */
+.pad{position:relative;width:min(100%,320px);aspect-ratio:1;margin:0 auto;border-radius:16px;overflow:hidden;border:2px solid var(--line);background:var(--card)}
+.pad canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+/* shadowing */
+.stage{background:var(--ink);color:var(--bg);border-radius:20px;padding:20px;text-align:center;min-height:170px;display:flex;flex-direction:column;justify-content:center;gap:8px}
+.stage .s{font:22px/1.6 var(--jp)}
+.stage .cue{font:700 15px var(--head);color:#ff8a7a;letter-spacing:.02em}
+.stage .hid{filter:blur(9px)}
+.sl{width:100%}
+.read{font:20px/2 var(--jp)}
+.toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;z-index:20;max-width:90vw;text-align:center}
+details{border-top:1px solid var(--line);padding:10px 0}
+summary{cursor:pointer;font-weight:600;min-height:32px}
+.ol{padding-left:20px;margin:6px 0}
+.ol li{margin:4px 0}
+@media (prefers-reduced-motion:no-preference){.opts button,.btn{transition:transform .1s}.btn:active{transform:scale(.97)}}
+.hero>p.small{max-width:58%}
+@media(max-width:420px){.hero h2{font-size:28px}.hero .sun{width:170px;height:170px;font-size:84px;right:-24px;top:-24px}}
+</style>
+</head>
+<body>
+<header id="top"><h1>Nhật ngữ mỗi ngày</h1></header>
+<main id="app"><p>Đang tải bài học…</p></main>
+<nav id="tabs" aria-label="Mục chính"></nav>
+<script>window.LV=[]</script>
+<script src="n5.js"></script>
+<script src="n4.js"></script>
+<script src="n3.js"></script>
+<script src="n2.js"></script>
+<script src="n1.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
